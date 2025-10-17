@@ -1,0 +1,50 @@
+package com.example.helloworld.mapper;
+
+import com.example.helloworld.entity.Article;
+import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
+
+import java.util.List;
+@Mapper
+public interface ArticleMapper {
+    public List<Article> getAllArticles(@Param("pageNum") int pageNum, @Param("pageSize") int pageSize);
+    public int createArticle(Article article);
+    public int updateArticle(Article article);
+    public int deleteArticle(Long id);
+    //根据id查询文章
+    public Article getArticleById(Long id);
+    // 获取文章总数
+    int getTotalArticles();
+    // 增加文章浏览量
+    int incrementViewCount(Long id);
+    /**
+     * 按阅读量降序查询热门文章（分页）
+     * @param pageNum 起始页码（从0开始，与getAllArticles保持一致）
+     * @param pageSize 每页条数
+     * @return 热门文章列表
+     */
+    List<Article> getHotArticles(@Param("pageNum") int pageNum, @Param("pageSize") int pageSize);
+
+    /**
+     * 新增：更新文章点赞数（+1或-1）
+     * @param articleId 文章ID
+     * @param num 增量：1=点赞，-1=取消点赞
+     */
+    void updateLikeCount(@Param("articleId") Long articleId, @Param("num") int num);
+
+    /**
+     * 新增：更新文章收藏数（+1或-1）
+     * @param articleId 文章ID
+     * @param num 增量：1=收藏，-1=取消收藏
+     */
+    void updateCollectionCount(@Param("articleId") Long articleId, @Param("num") int num);
+    // ===== 新增：按作者查询我的文章 =====
+    List<Article> getArticlesByAuthor(@Param("authorId") Long authorId,
+                                      @Param("pageNum") int pageNum,
+                                      @Param("pageSize") int pageSize);
+
+    int countArticlesByAuthor(@Param("authorId") Long authorId);
+
+    int incrementViewCountBy(@Param("articleId") Long articleId, @Param("increment") int increment);
+
+}
